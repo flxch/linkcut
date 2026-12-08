@@ -49,13 +49,13 @@ type Node struct {
 }
 
 type MinWeight struct{}
-func (MinWeight) Zero() int          { return 0 }
-func (MinWeight) Extract(n Node) int { return n.Weight }
+func (MinWeight) Zero() int            { return 0 }
+func (MinWeight) Extract(n Node) int   { return n.Weight }
 func (MinWeight) Combine(a, b int) int { return min(a, b) }
 
 type MaxWeight struct{}
-func (MaxWeight) Zero() int          { return 0 }
-func (MaxWeight) Extract(n Node) int { return n.Weight }
+func (MaxWeight) Zero() int            { return 0 }
+func (MaxWeight) Extract(n Node) int   { return n.Weight }
 func (MaxWeight) Combine(a, b int) int { return max(a, b) }
 
 func ExampleTopology_shared() {
