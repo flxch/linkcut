@@ -19,8 +19,12 @@ func ExampleLinkCutTree() {
     tree.Add(30)
 
     // Link 20 under 10, then 30 under 20: 10 -> 20 -> 30
-    tree.Link(20, 10)
-    tree.Link(30, 20)
+    if err := tree.Link(20, 10); err != nil {
+        panic(err)
+    }
+    if err := tree.Link(30, 20); err != nil {
+        panic(err)
+    }
 
     sum, err := tree.Path(30)
     if err != nil {
@@ -29,7 +33,9 @@ func ExampleLinkCutTree() {
     fmt.Println("Path sum to 30:", sum)
 
     // Cut edge between 30 and its parent (20)
-    tree.Cut(30)
+    if err := tree.Cut(30); err != nil {
+        panic(err)
+    }
     sum, err = tree.Path(30)
     if err != nil {
         panic(err)
@@ -74,21 +80,43 @@ func ExampleTopology_shared() {
     top.Add(d)
 
     // Build chain: a (40) -> b (10) -> c (75) -> d (25)
-    top.Link(b, a)
-    top.Link(c, b)
-    top.Link(d, c)
+    if err := top.Link(b, a); err != nil {
+        panic(err)
+    }
+    if err := top.Link(c, b); err != nil {
+        panic(err)
+    }
+    if err := top.Link(d, c); err != nil {
+        panic(err)
+    }
 
-    pathMin, _ := minView.Path(d)
-    pathMax, _ := maxView.Path(d)
+    pathMin, err := minView.Path(d)
+    if err != nil {
+        panic(err)
+    }
+    pathMax, err := maxView.Path(d)
+    if err != nil {
+        panic(err)
+    }
     fmt.Printf("Path a..d -> min: %d, max: %d\n", pathMin, pathMax)
 
     // Cut edge b -> c, then check path to c and remove d
-    top.Cut(c)
-    top.Remove(d)
+    if err := top.Cut(c); err != nil {
+        panic(err)
+    }
+    if ok := top.Remove(d); !ok {
+        panic("node does not exist")
+    }
 
-    afterMin, _ := minView.Path(c)
-    afterMax, _ := maxView.Path(c)
-    fmt.Printf("Path to c after cut & remove -> min: %d, max: %d, len: %d\n", afterMin, afterMax, top.Len())
+    pathMin, err = minView.Path(c)
+    if err != nil {
+        panic(err)
+    }
+    pathMax, err = maxView.Path(c)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("Path to c after cut & remove -> min: %d, max: %d, len: %d\n", pathMin, pathMax, top.Len())
 
     // Output:
     // Path a..d -> min: 10, max: 75
