@@ -64,12 +64,18 @@ func (MaxWeight) Zero() int            { return 0 }
 func (MaxWeight) Extract(n Node) int   { return n.Weight }
 func (MaxWeight) Combine(a, b int) int { return max(a, b) }
 
-func ExampleTopology_shared() {
+func ExampleTopology() {
     top := linkcut.NewTopology[Node]()
+    minView, err := linkcut.Attach(top, MinWeight{})
+    if err != nil {
+        panic(err)
+    }
+    maxView, err := linkcut.Attach(top, MaxWeight{})
+    if err != nil {
+        panic(err)
+    }
 
-    minView, _ := linkcut.Attach(top, MinWeight{})
-    maxView, _ := linkcut.Attach(top, MaxWeight{})
-
+    // Add nodes.
     a := Node{ID: 1, Weight: 40}
     top.Add(a)
     b := Node{ID: 2, Weight: 10}
